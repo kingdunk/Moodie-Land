@@ -1754,7 +1754,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4057349223190570578, guid: fb851ed1e170b05468bfc30a0c8d4ce0, type: 3}
+  m_Sprite: {fileID: -6266501645926869079, guid: bb145edfd6b1ad342ba4dd88ec6f62e5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2566,6 +2566,7 @@ MonoBehaviour:
   - {fileID: 1645512194}
   - {fileID: 319747499}
   - {fileID: 1813935573}
+  weatherBackground: {fileID: 223129898}
 --- !u!114 &417895332
 MonoBehaviour:
   m_ObjectHideFlags: 0

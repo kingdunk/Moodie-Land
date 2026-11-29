@@ -20,6 +20,7 @@ namespace MoodieLand
         AudioSource music;
         AudioSource sfx;
         AudioClip click, pop, select, success, softError, whoosh, badge;
+        float backgroundMusicGain = 1f;
         bool ready;
 
         void Awake()
@@ -71,14 +72,14 @@ namespace MoodieLand
             whoosh = Synth.Noise(0.22f, 0.12f);
 
             music.clip = Resources.Load<AudioClip>("Audio/calm bgm");
-            music.volume = musicVolume;
+            ApplyMusicVolume();
             music.Play();
             ready = true;
         }
 
         void Update()
         {
-            if (music != null) music.volume = musicVolume;
+            ApplyMusicVolume();
             if (sfx != null) sfx.volume = sfxVolume;
         }
 
@@ -88,7 +89,18 @@ namespace MoodieLand
         {
             musicVolume = Mathf.Clamp01(v);
             PlayerPrefs.SetFloat(MusicVolumeKey, musicVolume);
-            if (music != null) music.volume = musicVolume;
+            ApplyMusicVolume();
+        }
+
+        public void SetBackgroundMusicGain(float gain)
+        {
+            backgroundMusicGain = Mathf.Clamp01(gain);
+            ApplyMusicVolume();
+        }
+
+        void ApplyMusicVolume()
+        {
+            if (music != null) music.volume = musicVolume * backgroundMusicGain;
         }
 
         public void SetSfxVolume(float v)

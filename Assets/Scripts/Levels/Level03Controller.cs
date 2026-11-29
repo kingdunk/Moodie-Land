@@ -20,6 +20,9 @@ namespace MoodieLand
         public Text boardStep;
         public Image[] boardDots;
 
+        [SerializeField] Image weatherBackground;
+        CloudyCoveWeather weather;
+
         string emotionId = "", emotionLabel = "";
         string intensityId = "", intensityLabel = "";
         readonly List<string> reasonIds = new List<string>();
@@ -43,9 +46,18 @@ namespace MoodieLand
             yield return Banner("Level 3 · Cloudy Cove", "Self-Expression");
 
             yield return Say(
-                DialogueLine.Narrator("Cloudy Cove is quiet. Soft clouds drift over a small blue lake."),
+                DialogueLine.Narrator("Cloudy Cove is quiet. Soft clouds drift over a small blue lake."));
+
+            if (weatherBackground == null)
+                weatherBackground = transform.Find("Stage/Background")?.GetComponent<Image>();
+            weather = new CloudyCoveWeather(gameObject, weatherBackground);
+            weather.Begin();
+            yield return Say(
+                DialogueLine.Narrator("Dark clouds drift over the lake. A low rumble rolls across the water."));
+            yield return new WaitUntil(() => weather.HasRumbled);
+
+            yield return Say(
                 new DialogueLine("nunu", "Nunu", "The clouds are rumbling today... I feel a lot of things.", "worried"),
-                new DialogueLine("pip", "Pip", "This is Nunu. Nunu can use the Feelings Board to show what is going on.", "pointing"),
                 new DialogueLine("nunu", "Nunu", "Will you try it with me? You can keep your message private if you want.", "listening"),
                 new DialogueLine("pip", "Pip", "You decide what to share. Let's open the board.", "inviting")
             );
@@ -54,11 +66,16 @@ namespace MoodieLand
             yield return Finish();
         }
 
+        void Update() => weather?.Tick();
+
+        void OnDestroy() => weather?.End();
+
         // ---------------------------------------------------------------- board
 
         IEnumerator BoardRoutine()
         {
             bool edit = true;
+            bool firstVisit = true;
 
             while (edit)
             {
@@ -71,10 +88,15 @@ namespace MoodieLand
                 SetStep(0, 5, "Step 1 · Name the feeling");
                 SetHint("There is no wrong feeling. Choose what fits, or skip this step.");
                 LogStart("FeelingsBoard");
-                yield return Say(new DialogueLine("pip", "Pip", "First — how do you feel right now?", "thinking"));
+                if (firstVisit)
+                {
+                    yield return Say(new DialogueLine("pip", "Pip",
+                        "How do you feel after hearing the thunder? It's okay if you're not sure.", "thinking"));
+                    firstVisit = false;
+                }
 
                 var emotions = BuildEmotions();
-                yield return AskBoard(emotions, false, 1, "How do you feel right now?",
+                yield return AskBoard(emotions, false, 1, "How do you feel after hearing the thunder?",
                     "Continue", "I don't want to say", "Let's talk about Nunu instead",
                     Preselect(emotionId, emotions));
 
@@ -190,19 +212,12 @@ namespace MoodieLand
             yield return Ask(options, "How does Nunu feel?");
             LogChoice("FeelingsBoard", "AboutNunu_" + lastCard.Data.id, "about_nunu");
 
-            if (lastCard.Data.id == "worried")
-            {
-                yield return Say(
-                    new DialogueLine("nunu", "Nunu", "Yes... worried. The loud clouds make my chest feel tight.", "worried"),
-                    new DialogueLine("pip", "Pip", "You noticed Nunu's feeling. That is empathy too.", "nodding"));
-                Praise("Noticing others counts!");
-            }
-            else
-            {
-                yield return Say(
-                    new DialogueLine("nunu", "Nunu", "Maybe. I feel many things at once.", "thinking"),
-                    new DialogueLine("pip", "Pip", "Talking about a friend is a safe way to start.", "idle"));
-            }
+            string response = lastCard.Data.id == "worried"
+                ? "Yes, I felt worried. When I heard the thunder, my chest felt tight."
+                : "I felt a few things at once. When I heard the thunder, my chest felt tight. I think I felt worried.";
+            yield return Say(
+                new DialogueLine("nunu", "Nunu", response, "worried"),
+                new DialogueLine("pip", "Pip", "Thanks for asking how Nunu feels.", "nodding"));
         }
 
         void SetStep(int index, int total, string label)
@@ -288,6 +303,11 @@ namespace MoodieLand
             ClearHint();
             if (boardFrame != null) boardFrame.SetActive(false);
 
+            weather.Clear();
+            yield return Say(DialogueLine.Narrator(
+                "A little while later, the rain slows. The clouds drift past, and soft light returns to the lake."));
+            yield return new WaitUntil(() => weather.HasCleared);
+
             if (aboutNunu)
             {
                 yield return Say(
@@ -296,9 +316,7 @@ namespace MoodieLand
             else if (decision == 1)
             {
                 yield return Say(
-                    new DialogueLine("nunu", "Nunu", "Thank you for telling me! Let's find a quiet place together.", "relieved"),
-                    DialogueLine.Narrator("You sit together by the lake. The clouds slowly drift away."),
-                    new DialogueLine("nunu", "Nunu", "I feel calmer now. Thank you for listening.", "calm"));
+                    new DialogueLine("nunu", "Nunu", "Thank you for telling me. We can sit together for a while.", "relieved"));
             }
             else if (decision == 2)
             {
@@ -309,7 +327,7 @@ namespace MoodieLand
             }
 
             yield return Say(new DialogueLine("pip", "Pip",
-                "Naming a feeling, finding a reason and asking for what you need — that is a big step.", "happy"));
+                "We can notice our feelings and choose how to talk about them.", "happy"));
 
             ProgressManager.I?.CompleteLevel(2);
             yield return GiveBadge(BadgeId.Moon, "Moon Badge", "You expressed yourself in Cloudy Cove!", null);

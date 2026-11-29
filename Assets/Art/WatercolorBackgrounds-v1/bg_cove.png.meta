@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fb851ed1e170b05468bfc30a0c8d4ce0
+guid: bb145edfd6b1ad342ba4dd88ec6f62e5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4057349223190570578
-    second: bg_cove_0
+      213: -6266501645926869079
+    second: bg_cove_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bg_cove_0
+      name: bg_cove_1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ea9d406d06661b7c0800000000000000
-      internalID: -4057349223190570578
+      spriteID: 9a7d02254f9e809a0800000000000000
+      internalID: -6266501645926869079
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bg_cove_0: -4057349223190570578
+      bg_cove_1_0: -6266501645926869079
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
