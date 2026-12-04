@@ -1,6 +1,6 @@
 # Moodie Land 
 
-Moodie Land is a choice-driven 2D serious game about recognising emotions, communicating with peers, and expressing personal needs. The playable prototype includes seven scenes, three levels, three collectible badges, My Feelings Board, and anonymous gameplay logs.
+Moodie Land is a choice-driven 2D serious game designed for autism children about recognising emotions, communicating with peers, and expressing personal needs. The playable prototype includes seven scenes, three levels, three collectible badges, My Feelings Board, and anonymous gameplay logs.
 
 **Unity editor:** 6000.6.2f1 · **Rendering:** URP 2D · **Input:** Unity Input System
 
