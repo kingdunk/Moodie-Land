@@ -1,4 +1,4 @@
-# Moodie Land (Version 2)
+# Moodie Land 
 
 Moodie Land is a choice-driven 2D serious game about recognising emotions, communicating with peers, and expressing personal needs. The playable prototype includes seven scenes, three levels, three collectible badges, My Feelings Board, and anonymous gameplay logs.
 
