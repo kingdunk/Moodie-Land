@@ -44,6 +44,7 @@ MainMenu → StoryIntro → MoodieHarbor (hub map)
                         ├── Level 3: Cloudy Cove (Nunu)    → Moon Badge
                         └── Complete all three levels      → GameEnding (Moodie Explorer Card)
 ```
+<img width="1570" height="882" alt="image" src="https://github.com/user-attachments/assets/cf3b96ac-27bf-412e-a133-df8ed105562e" />
 
 ### Saving and Restarting
 
