@@ -1,6 +1,6 @@
 # Moodie Land 
 
-Moodie Land is a choice-driven 2D serious game designed for autism children about recognising emotions, communicating with peers, and expressing personal needs. The playable prototype includes seven scenes, three levels, three collectible badges, My Feelings Board, and anonymous gameplay logs.
+Moodie Land is a choice-driven 2D serious game designed for autism children about recognising emotions, communicating with peers, and expressing personal needs. The playable prototype includes seven scenes, three levels, three collectible badges, and My Feelings Board.
 
 **Unity editor:** 6000.6.2f1 · **Rendering:** URP 2D · **Input:** Unity Input System
 
@@ -13,7 +13,9 @@ Moodie Land is a choice-driven 2D serious game designed for autism children abou
 
 ## Target Audience and Impact Goals
 
-The intended players are autistic children aged 7–10 with Level 1 support needs as defined by the DSM-5. The game uses short dialogue, illustrated choice cards, and a recurring prompt–choice–feedback structure. Each encounter presents a concrete event, such as losing a basket or waiting for a turn, so players can reason from what happened. Children advance dialogue at their own pace, can open hints, and face no countdown on their choices. Dialogue speed, music volume, and sound-effect volume are adjustable.
+The intended players are autistic children aged 7–10 with Level 1 support needs as defined by the DSM-5. This type of target children possess a certain level of basic language comprehension and cognitive abilities. They can understand simple daily instructions, recognize basic pictures, and express their choices through clicking, pointing at pictures or language.
+
+The game uses short dialogue, illustrated choice cards, and a recurring prompt–choice–feedback structure. Each encounter presents a concrete event, such as losing a basket or waiting for a turn, so players can reason from what happened. Children advance dialogue at their own pace, can open hints, and face no countdown on their choices. Dialogue speed, music volume, and sound-effect volume are adjustable.
 
 - **Cognitive goal.** Use facial expressions, body language, and context together to infer how someone might feel, while recognising uncertainty and mixed feelings.
 - **Behavioural goal.** Rehearse responses children can use in peer play, such as asking for a turn, declining an invitation kindly, offering help, and saying what would make a situation easier.
@@ -64,6 +66,8 @@ The harbour introduction plays on the first arrival. On later visits, players ca
 | Task 2 · Look for the Clues | The pinecone tower falls over. | Choose an emotion, then inspect the **Face**, **Body**, and **Situation** clue cards. Each card highlights a clue and explains what it might suggest. |
 | Task 3 · Everyone Has Feelings | Mimi finds the basket. | Choose an emotion in each of three short scenarios and read the corresponding explanation. |
 
+<img width="1584" height="884" alt="image" src="https://github.com/user-attachments/assets/fc255178-09d4-4c77-958a-5e702e14ad5b" />
+
 ### Level 2 — Blocky Village (Social Communication)
 
 | Task | Situation | Interaction |
@@ -72,6 +76,8 @@ The harbour introduction plays on the first arrival. On later visits, players ca
 | Task 2 · Let's Take Turns! | Both players want the blue block. | Try one of four ways to respond. **I want it now!** prompts another attempt at negotiating. After the conversation, select the block and place it in the open slot in the castle. |
 | Task 3 · Can I Help You? | The castle falls over. | Offer help, give Bobo time to try on his own, suggest a break, or offer to wait nearby. All four branches lead to task completion. |
 
+<img width="1576" height="888" alt="image" src="https://github.com/user-attachments/assets/5e6d56ae-d8bd-4c82-9e02-87baec7c58d4" />
+
 ### Level 3 — Cloudy Cove (Self-Expression)
 
 My Feelings Board has five steps: **Emotion → Intensity → Reason → Need → My Little Message**. Players can select more than one reason or need.
@@ -79,6 +85,8 @@ My Feelings Board has five steps: **Emotion → Intensity → Reason → Need �
 At the first step, players can choose **I don't want to say** to skip the question or **Let's talk about Nunu instead** to complete the level by discussing Nunu's feelings.
 
 Once the message is ready, players can select **Show my message to Nunu**, **Keep my message private**, or **Change my message**. `MyMessage.Compose()` omits lines for skipped steps.
+
+<img width="1570" height="888" alt="image" src="https://github.com/user-attachments/assets/c90a47b4-c685-4577-9bfa-3fea4464d041" />
 
 ---
 
@@ -125,26 +133,6 @@ Canvas                # CanvasScaler reference resolution of 1920×1080
 
 ---
 
-## Customising the Game
-
-| What to change | Where to change it |
-| --- | --- |
-| **Character artwork** | Select `Canvas/Stage/Characters/Char_pip` and replace sprites in `CharacterView.expressions`. The `Image` sprite is the default expression. |
-| **Character position or size** | Edit the `RectTransform`. Characters use a bottom-centre anchor, so the Y position is measured from the bottom of the screen. |
-| **Character bobbing** | Adjust `CharacterView.idleBob`, `bobAmplitude`, and `bobSpeed`. |
-| **Static UI text** | Edit the relevant `Text` component, such as `HUD_Group/LevelTitle` or `ChoicePanel/ConfirmButton/Label`. |
-| **Dialogue panel appearance** | Change the nine-sliced sprite on the `DialoguePanel` image and the font sizes on `BodyText` and `NameText`. |
-| **Card icons** | Edit the entry that maps a card ID to its sprite in `CardLibrary`. |
-| **Badge artwork** | Edit `rainbowBadge`, `starBadge`, and `moonBadge` on `BadgeOverlay`. |
-| **Background** | Replace the `Image` sprite on `Canvas/Background`. |
-| **Dialogue speed and volume** | Set the default dialogue speed with `DialogueController.charsPerSecond`. Players can adjust volume in Settings, and the game saves those values in `PlayerPrefs`. |
-| **Dialogue and branch text** | Edit the `DialogueLine(...)` calls in `Level01Controller`, `Level02Controller`, and `Level03Controller`. Each branch plays its lines in the order listed. |
-| **Hints** | Edit the corresponding `SetHint(...)` calls in the level controller. |
-
-Level scripts keep spoken dialogue and branching logic together, for example `Say(new DialogueLine("pip", "Pip", "...", "happy"))`. Static UI text lives on scene components and can be edited in the Inspector.
-
----
-
 ## Game Systems
 
 - **GameManager** handles scene changes and fades. It persists across scenes via `DontDestroyOnLoad` and removes duplicate instances.
@@ -168,25 +156,3 @@ Level scripts keep spoken dialogue and branching logic together, for example `Sa
 - The pause menu lets players resume, restart the current scene, return to the map, or go back to the main menu.
 
 ---
-
-## Regenerating Art and Scenes
-
-In Unity, use **Moodie Land → Rebuild Art** or **Moodie Land → Rebuild All Scenes**.
-
-The generator under `Assets/Editor/MoodieArt/` uses the project's `Canvas2D` rasteriser to draw procedural sprites. **Rebuild Art** regenerates procedural assets while preserving the source character artwork under `Assets/Art/Characters/`. `Assets/Editor/MoodieBuild/BuildScenes.cs` generates the seven game scenes.
-
-To rebuild from the Windows Command Prompt:
-
-```bat
-Unity.exe -batchmode -quit -projectPath "<project-path>" ^
-  -executeMethod MoodieLand.EditorTools.BuildRunner.BuildFromCommandLine
-```
-
-> **Rebuild All Scenes** overwrites all seven scene files, including manual Inspector edits. Back up edited scenes before rebuilding them. Use **Rebuild Art** when you only need to regenerate sprites.
-
----
-
-## Implementation Notes
-
-- Characters use expression sprite swaps and procedural animation. Expressions can be replaced directly, and the prototype has no frame-by-frame walk cycles.
-- Scripts drive cards and dialogue at runtime. Card IDs, text, and icons are defined in scripts and `CardLibrary`. A future data-driven workflow could move these definitions into `ScriptableObject` assets.
