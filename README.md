@@ -8,6 +8,18 @@ Unity 版本：**6000.6.2f1 (Unity 6.2)** ｜ 渲染管线：URP 2D ｜ 输入�
 
 ---
 
+## Target Audience and Impact Goals
+
+**目标玩家为 7–10 岁、符合 DSM-5 第一级支持需求的自闭症儿童。** 游戏以情绪识别为核心，也提供练习同伴沟通和表达个人需求的机会。
+
+The intended players are autistic children aged 7–10 with Level 1 support needs as defined by the DSM-5. The game uses short dialogue, illustrated choice cards, and a recurring prompt–choice–feedback structure. Each encounter presents a concrete event, such as losing a basket or waiting for a turn, so players can reason from what happened. Children advance dialogue at their own pace, can open hints, and face no countdown on their choices. Dialogue speed, music volume, and sound-effect volume are adjustable.
+
+- **Cognitive goal.** Use facial expressions, body language, and context together to infer how someone might feel, while recognising uncertainty and mixed feelings.
+- **Behavioural goal.** Rehearse responses children can use in peer play, such as asking for a turn, declining an invitation kindly, offering help, and saying what would make a situation easier.
+- **Attitudinal goal.** Help players see that it is okay to feel unsure, ask for support, and set personal boundaries. The option to keep a message private lets players practise deciding what to share.
+
+---
+
 ## 一、如何运行
 
 1. 用 Unity Hub 打开本项目（`D:\Unity\Moodie land version 2`）。
