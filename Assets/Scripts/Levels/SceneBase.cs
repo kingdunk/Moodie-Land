@@ -91,19 +91,32 @@ namespace MoodieLand
             string title, string confirmText, string skipText, string extraText,
             IList<CardData> preselect = null)
         {
-            lastSelection = null;
             boardSkipped = false;
             boardExtra = false;
-            bool done = false;
+            System.Action extra = null;
+            if (!string.IsNullOrWhiteSpace(extraText))
+            {
+                extra = () =>
+                {
+                    boardExtra = true;
+                    lastSelection = new List<CardData>();
+                };
+            }
 
-            cards.ShowSelection(items, multiSelect, limit, title, confirmText, skipText, extraText,
-                sel => { lastSelection = sel; done = true; },
-                () => { boardSkipped = true; lastSelection = new List<CardData>(); done = true; },
-                () => { boardExtra = true; lastSelection = new List<CardData>(); done = true; },
-                preselect);
+            // A single-choice step needs a card unless the player explicitly skips or takes a branch.
+            do
+            {
+                bool done = false;
+                lastSelection = null;
+                cards.ShowSelection(items, multiSelect, limit, title, confirmText, skipText, extraText,
+                    selection => { lastSelection = selection; done = true; },
+                    () => { boardSkipped = true; lastSelection = new List<CardData>(); },
+                    extra, preselect);
 
-            while (!done) yield return null;
-            yield return new WaitForSecondsRealtime(0.18f);
+                while (!done && !boardSkipped && !boardExtra) yield return null;
+                yield return new WaitForSecondsRealtime(0.18f);
+            } while (!multiSelect && !boardSkipped && !boardExtra &&
+                     (lastSelection == null || lastSelection.Count == 0));
         }
 
         // ------------------------------------------------------------ internals

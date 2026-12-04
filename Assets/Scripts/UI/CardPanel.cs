@@ -146,7 +146,7 @@ namespace MoodieLand
         {
             multi = true;                        // selection handling is the same
             maxSelect = allowMulti ? selectionLimit : 1;
-            allowEmptyConfirm = true;
+            allowEmptyConfirm = allowMulti;
             onPick = null;
             onConfirm = confirmed;
             onSkip = skipped;
@@ -342,6 +342,7 @@ namespace MoodieLand
 
         void ConfirmClicked()
         {
+            if (!allowEmptyConfirm && Selection.Count == 0) return;
             AudioManager.I?.PlayClick();
             var result = new List<CardData>(Selection);
             Hide();
@@ -358,10 +359,11 @@ namespace MoodieLand
 
         void ExtraClicked()
         {
+            if (onExtra == null) return;
             AudioManager.I?.PlayClick();
             Selection.Clear();
             Hide();
-            onExtra?.Invoke();
+            onExtra();
         }
 
         /// <summary>Programmatic confirm used by board "next step" buttons.</summary>
