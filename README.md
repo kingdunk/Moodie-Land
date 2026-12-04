@@ -44,7 +44,6 @@ MainMenu → StoryIntro → MoodieHarbor (hub map)
                         ├── Level 3: Cloudy Cove (Nunu)    → Moon Badge
                         └── Complete all three levels      → GameEnding (Moodie Explorer Card)
 ```
-<img width="1570" height="882" alt="image" src="https://github.com/user-attachments/assets/cf3b96ac-27bf-412e-a133-df8ed105562e" />
 
 ### Saving and Restarting
 
@@ -58,6 +57,8 @@ MainMenu → StoryIntro → MoodieHarbor (hub map)
 | **Reset progress** in Settings | Clears saved progress. |
 
 The harbour introduction plays on the first arrival. On later visits, players can select destinations as soon as the map opens.
+
+<img width="1570" height="882" alt="image" src="https://github.com/user-attachments/assets/c9c14de1-8ce9-4a7c-af2d-65c576cb9ce7" />
 
 ### Level 1 — Rainbow Forest (Emotion Recognition)
 
