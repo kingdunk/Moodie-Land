@@ -6,6 +6,9 @@ Moodie Land is a choice-driven 2D serious game about recognising emotions, commu
 
 **Reference resolution:** 1920 × 1080, landscape
 
+<img width="1578" height="884" alt="image" src="https://github.com/user-attachments/assets/6874e56d-721d-488a-ab34-61fca4ba7dc0" />
+
+
 ---
 
 ## Target Audience and Impact Goals
