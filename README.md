@@ -36,11 +36,11 @@ Press `Esc` to pause or resume. All gameplay controls can be clicked with the mo
 ## Game Flow
 
 ```text
-MainMenu → StoryIntro (arrival by cloud ship) → MoodieHarbor (hub map)
-                                               ├── Level 1: Rainbow Forest (Mimi) → Rainbow Badge
-                                               ├── Level 2: Blocky Village (Bobo)  → Star Badge
-                                               ├── Level 3: Cloudy Cove (Nunu)    → Moon Badge
-                                               └── Complete all three levels      → GameEnding (Moodie Explorer Card)
+MainMenu → StoryIntro → MoodieHarbor (hub map)
+                        ├── Level 1: Rainbow Forest (Mimi) → Rainbow Badge
+                        ├── Level 2: Blocky Village (Bobo)  → Star Badge
+                        ├── Level 3: Cloudy Cove (Nunu)    → Moon Badge
+                        └── Complete all three levels      → GameEnding (Moodie Explorer Card)
 ```
 
 ### Saving and Restarting
