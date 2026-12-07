@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace MoodieLand
@@ -42,11 +41,9 @@ namespace MoodieLand
         [Header("Look")]
         public Color normalColor = new Color32(0xFF, 0xFC, 0xF6, 0xFF);
         public Color selectedColor = new Color32(0xE8, 0xF7, 0xF2, 0xFF);
-        public Color dimColor = new Color32(0xF2, 0xEC, 0xE4, 0xFF);
 
         public CardData Data { get; private set; }
         public bool IsSelected { get; private set; }
-        public int Index { get; private set; }
 
         public event Action<CardView> Clicked;
 
@@ -60,10 +57,9 @@ namespace MoodieLand
             SetSelected(false);
         }
 
-        public void Bind(CardData data, int index)
+        public void Bind(CardData data)
         {
             Data = data;
-            Index = index;
             if (background == null) background = GetComponent<Image>();
             if (icon != null)
             {
@@ -87,11 +83,6 @@ namespace MoodieLand
             if (checkMark != null) checkMark.SetActive(selected);
             if (background != null) background.color = selected ? selectedColor : normalColor;
             if (icon != null) icon.transform.localScale = Vector3.one * (selected ? 1.06f : 1f);
-        }
-
-        public void SetDim(bool dim)
-        {
-            if (background != null) background.color = dim ? dimColor : (IsSelected ? selectedColor : normalColor);
         }
 
         public System.Collections.IEnumerator PopIn(float delay)

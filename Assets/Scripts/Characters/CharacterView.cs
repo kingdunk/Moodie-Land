@@ -45,7 +45,6 @@ namespace MoodieLand
         float bobPhase;
         float talkingUntil;
         Vector3 baseScale = Vector3.one;
-        bool shaking;
         PipMotion pipMotion;
         WatercolorAccessoryMotion accessoryMotion;
         float expressionStarted;
@@ -83,12 +82,6 @@ namespace MoodieLand
             baseScale = s;
         }
 
-        public void SetFaceLeft(bool left)
-        {
-            faceLeft = left;
-            ApplyFacing();
-        }
-
         void Update()
         {
             if (rt == null) return;
@@ -115,8 +108,7 @@ namespace MoodieLand
             if (Time.unscaledTime < talkingUntil)
                 y += Mathf.Sin(Time.unscaledTime * 18f) * 2.5f;
 
-            if (!shaking)
-                rt.anchoredPosition = basePos + new Vector2(0f, y);
+            rt.anchoredPosition = basePos + new Vector2(0f, y);
         }
 
         void UpdateWatercolorPose()
@@ -188,8 +180,7 @@ namespace MoodieLand
             }
             accessoryMotion?.SetAmount(accessory, CurrentExpression);
             rt.localRotation = baseRotation * Quaternion.Euler(0f, 0f, sway);
-            if (!shaking)
-                rt.anchoredPosition = basePos + Vector2.up * height;
+            rt.anchoredPosition = basePos + Vector2.up * height;
         }
 
         static float Pulse(float elapsed, float duration)
@@ -242,28 +233,6 @@ namespace MoodieLand
 
         /// <summary>Keeps a small mouth-flap illusion while a line is being typed.</summary>
         public void TalkFor(float seconds) => talkingUntil = Mathf.Max(talkingUntil, Time.unscaledTime + seconds);
-
-        public void React(string expression, float shakeStrength = 10f)
-        {
-            SetExpression(expression);
-            if (shakeStrength > 0f) StartCoroutine(ShakeRoutine(shakeStrength, 0.3f));
-        }
-
-        System.Collections.IEnumerator ShakeRoutine(float strength, float duration)
-        {
-            shaking = true;
-            Vector2 origin = rt.anchoredPosition;
-            float t = 0f;
-            while (t < duration)
-            {
-                t += Time.unscaledDeltaTime;
-                float k = 1f - t / duration;
-                rt.anchoredPosition = origin + new Vector2(Mathf.Sin(t * 70f) * strength * k, 0f);
-                yield return null;
-            }
-            rt.anchoredPosition = origin;
-            shaking = false;
-        }
 
         public void SetDim(bool dim)
         {

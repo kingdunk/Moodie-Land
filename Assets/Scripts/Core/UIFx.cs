@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace MoodieLand
 {
@@ -15,12 +14,6 @@ namespace MoodieLand
             const float c1 = 1.70158f;
             const float c3 = c1 + 1f;
             return 1f + c3 * Mathf.Pow(t - 1f, 3f) + c1 * Mathf.Pow(t - 1f, 2f);
-        }
-
-        public static float SmoothStep(float t)
-        {
-            t = Mathf.Clamp01(t);
-            return t * t * (3f - 2f * t);
         }
 
         public static IEnumerator Pop(Transform target, float from, float to, float duration, float delay = 0f)
@@ -83,32 +76,6 @@ namespace MoodieLand
             rt.anchoredPosition = to;
         }
 
-        public static IEnumerator SlideIn(RectTransform rt, float offsetY, float duration)
-        {
-            if (rt == null) yield break;
-            Vector2 target = rt.anchoredPosition;
-            rt.anchoredPosition = target + new Vector2(0f, offsetY);
-            yield return MoveAnchored(rt, target, duration);
-        }
-
-        /// <summary>Typewriter reveal. Yields until finished; call Skip() to complete instantly.</summary>
-        public static IEnumerator Typewriter(Text label, string content, float charsPerSecond, System.Action onDone = null)
-        {
-            if (label == null) yield break;
-            label.text = "";
-            float shown = 0f;
-            int total = content.Length;
-            while (shown < total)
-            {
-                shown += Mathf.Max(1f, charsPerSecond) * Time.unscaledDeltaTime;
-                int count = Mathf.Clamp(Mathf.FloorToInt(shown), 0, total);
-                label.text = content.Substring(0, count);
-                yield return null;
-            }
-            label.text = content;
-            onDone?.Invoke();
-        }
-
         public static IEnumerator FloatLoop(RectTransform rt, float amplitude, float speed)
         {
             if (rt == null) yield break;
@@ -137,22 +104,6 @@ namespace MoodieLand
                 yield return null;
             }
             rt.anchoredPosition = origin;
-        }
-
-        public static IEnumerator FadeGraphic(Graphic g, float from, float to, float duration)
-        {
-            if (g == null) yield break;
-            float t = 0f;
-            var c = g.color;
-            while (t < duration)
-            {
-                t += Time.unscaledDeltaTime;
-                c.a = Mathf.Lerp(from, to, Mathf.Clamp01(t / duration));
-                g.color = c;
-                yield return null;
-            }
-            c.a = to;
-            g.color = c;
         }
     }
 }

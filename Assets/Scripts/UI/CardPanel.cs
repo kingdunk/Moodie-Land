@@ -37,7 +37,6 @@ namespace MoodieLand
         Action<List<CardData>> onConfirm;
         Action onSkip;
         Action onExtra;
-        Action<CardView> onToggle;
         bool multi;
         bool allowEmptyConfirm = true;
         int maxSelect;
@@ -81,57 +80,12 @@ namespace MoodieLand
             onConfirm = null;
             onSkip = null;
             onExtra = null;
-            onToggle = null;
             allowEmptyConfirm = false;
 
             Build(items, title);
             if (confirmButton != null) confirmButton.gameObject.SetActive(false);
             if (skipButton != null) skipButton.gameObject.SetActive(false);
             if (extraButton != null) extraButton.gameObject.SetActive(false);
-            Open();
-        }
-
-        public void ShowMulti(IList<CardData> items, Action<List<CardData>> confirmed,
-            IList<CardData> preselect = null, Action skipped = null, string title = null,
-            Action<CardView> toggled = null, int selectionLimit = 0)
-        {
-            multi = true;
-            maxSelect = selectionLimit;
-            allowEmptyConfirm = true;
-            onPick = null;
-            onConfirm = confirmed;
-            onSkip = skipped;
-            onExtra = null;
-            onToggle = toggled;
-
-            Build(items, title);
-
-            Selection.Clear();
-            if (preselect != null)
-            {
-                foreach (var p in preselect)
-                {
-                    var card = cards.Find(c => c.Data != null && c.Data.id == p.id);
-                    if (card != null)
-                    {
-                        card.SetSelected(true);
-                        Selection.Add(card.Data);
-                    }
-                }
-            }
-
-            if (confirmButton != null)
-            {
-                confirmButton.gameObject.SetActive(true);
-                if (confirmLabel != null) confirmLabel.text = "Continue";
-            }
-            if (skipButton != null)
-            {
-                skipButton.gameObject.SetActive(skipped != null);
-                if (skipLabel != null) skipLabel.text = "Skip";
-            }
-            if (extraButton != null) extraButton.gameObject.SetActive(false);
-            RefreshConfirmState();
             Open();
         }
 
@@ -151,7 +105,6 @@ namespace MoodieLand
             onConfirm = confirmed;
             onSkip = skipped;
             onExtra = extra;
-            onToggle = null;
 
             Build(items, title);
 
@@ -246,7 +199,7 @@ namespace MoodieLand
             {
                 var card = Instantiate(cardPrefab, grid);
                 card.name = "Card_" + (items[i].id ?? i.ToString());
-                card.Bind(items[i], i);
+                card.Bind(items[i]);
                 card.Clicked += HandleCardClicked;
                 cards.Add(card);
             }
@@ -329,7 +282,6 @@ namespace MoodieLand
                 else Selection.RemoveAll(d => d.id == card.Data.id);
             }
 
-            onToggle?.Invoke(card);
             RefreshConfirmState();
         }
 
@@ -364,12 +316,6 @@ namespace MoodieLand
             Selection.Clear();
             Hide();
             onExtra();
-        }
-
-        /// <summary>Programmatic confirm used by board "next step" buttons.</summary>
-        public void ConfirmNow()
-        {
-            ConfirmClicked();
         }
     }
 }

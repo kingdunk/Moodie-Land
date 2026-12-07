@@ -57,11 +57,5 @@ namespace MoodieLand
             yield return UIFx.FadeGroup(group, 1f, 0f, 0.3f);
             routine = null;
         }
-
-        public void HideNow()
-        {
-            if (routine != null) StopCoroutine(routine);
-            if (group != null) group.alpha = 0f;
-        }
     }
 }

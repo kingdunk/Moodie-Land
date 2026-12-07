@@ -37,7 +37,6 @@ namespace MoodieLand
             public string firstChoice = "";
             public string finalChoice = "";
             public bool hintUsed;
-            public bool completed;
             public string branch = "";
             public float startTime;
             public float duration;
@@ -80,8 +79,6 @@ namespace MoodieLand
                 enabledLogging = false;
             }
         }
-
-        public string LogFolder => dir;
 
         // ------------------------------------------------------------------ tasks
 
@@ -127,7 +124,6 @@ namespace MoodieLand
                 rec = new TaskRecord { level = level, task = task, startTime = Time.realtimeSinceStartup };
                 tasks[key] = rec;
             }
-            rec.completed = true;
             rec.duration = Mathf.Max(0f, Time.realtimeSinceStartup - rec.startTime);
 
             pendingRows.Add(string.Join(",",

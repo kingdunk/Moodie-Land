@@ -28,7 +28,6 @@ namespace MoodieLand
 
         protected CardView lastCard;
         protected List<CardData> lastSelection = new List<CardData>();
-        protected ClickableProp lastProp;
 
         protected abstract IEnumerator Flow();
 
@@ -68,21 +67,6 @@ namespace MoodieLand
             yield return new WaitForSecondsRealtime(0.22f);
         }
 
-        protected IEnumerator AskMulti(IList<CardData> items, string title = null,
-            IList<CardData> preselect = null, bool skippable = true)
-        {
-            lastSelection = null;
-            bool skipped = false;
-            cards.ShowMulti(items, sel => lastSelection = sel,
-                preselect,
-                () => { skipped = true; lastSelection = new List<CardData>(); },
-                title);
-
-            while (lastSelection == null && !skipped) yield return null;
-            if (skipped) lastSelection = new List<CardData>();
-            yield return new WaitForSecondsRealtime(0.2f);
-        }
-
         protected bool boardSkipped;
         protected bool boardExtra;
 
@@ -120,24 +104,6 @@ namespace MoodieLand
         }
 
         // ------------------------------------------------------------ internals
-
-        protected IEnumerator WaitProp(ClickableProp prop)
-        {
-            lastProp = null;
-            prop.Clicked += p => lastProp = p;
-            while (lastProp == null) yield return null;
-            yield return new WaitForSecondsRealtime(0.1f);
-        }
-
-        protected IEnumerator WaitAnyProp(params ClickableProp[] props)
-        {
-            lastProp = null;
-            System.Action<ClickableProp> handler = p => lastProp = p;
-            foreach (var p in props) p.Clicked += handler;
-            while (lastProp == null) yield return null;
-            foreach (var p in props) p.Clicked -= handler;
-            yield return new WaitForSecondsRealtime(0.1f);
-        }
 
         protected IEnumerator Hold(float seconds)
         {

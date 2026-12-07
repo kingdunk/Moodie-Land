@@ -21,7 +21,6 @@ namespace MoodieLand
 
         [Header("State")]
         public bool interactable = true;
-        public bool clickedOnce;
         [Tooltip("Base tint applied while interactable; dimmed when disabled.")]
         public Color normalTint = Color.white;
 
@@ -40,7 +39,6 @@ namespace MoodieLand
             {
                 if (!interactable) return;
                 AudioManager.I?.PlaySelect();
-                clickedOnce = true;
                 Clicked?.Invoke(this);
             });
 
@@ -68,11 +66,6 @@ namespace MoodieLand
         public void SetVisible(bool visible) => gameObject.SetActive(visible);
 
         public void SetInteractable(bool value) => interactable = value;
-
-        public void SetSprite(Sprite sprite)
-        {
-            if (image != null) image.sprite = sprite;
-        }
 
         public void SetCaption(string text)
         {

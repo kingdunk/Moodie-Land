@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,8 +19,6 @@ namespace MoodieLand
         public Button resetProgressButton;
         public Button confirmResetButton;
         public GameObject resetConfirm;
-
-        public event Action Closed;
 
         bool suppress;
 
@@ -72,7 +69,6 @@ namespace MoodieLand
                 group.interactable = false;
                 StartCoroutine(UIFx.FadeGroup(group, group.alpha, 0f, 0.16f));
             }
-            Closed?.Invoke();
         }
 
         void OnMusic(float v)

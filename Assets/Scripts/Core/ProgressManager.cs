@@ -19,26 +19,6 @@ namespace MoodieLand
         public bool sharedWithNunu;   // player pressed "Show my message"
         public bool keptPrivate;
 
-        public bool IsEmpty =>
-            string.IsNullOrEmpty(emotion) &&
-            string.IsNullOrEmpty(intensity) &&
-            reasons.Count == 0 &&
-            needs.Count == 0;
-
-        public MyMessage Clone()
-        {
-            return new MyMessage
-            {
-                emotion = emotion,
-                intensity = intensity,
-                reasons = new List<string>(reasons),
-                needs = new List<string>(needs),
-                created = created,
-                sharedWithNunu = sharedWithNunu,
-                keptPrivate = keptPrivate
-            };
-        }
-
         /// <summary>Composes the little message. Skipped steps are hidden, never blank lines.</summary>
         public string Compose()
         {
@@ -137,9 +117,6 @@ namespace MoodieLand
             if (isNew)
                 DataLogger.I?.LogEvent("level_completed", index + 1, "badge", levelBadges[index].ToString());
         }
-
-        public BadgeId GetBadge(int index) =>
-            index >= 0 && index < levelBadges.Length ? levelBadges[index] : BadgeId.None;
 
         public void SetMessage(MyMessage message)
         {

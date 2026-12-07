@@ -29,7 +29,6 @@ namespace MoodieLand
         [Range(0.1f, 2f)] public float fadeDuration = 0.45f;
 
         public bool IsLoading { get; private set; }
-        public int CurrentLevelIndex { get; private set; } = -1;
 
         SceneFader fader;
 
@@ -58,16 +57,11 @@ namespace MoodieLand
 
         public void GoStoryIntro() => LoadScene(storyIntroScene);
 
-        public void GoHarbor()
-        {
-            CurrentLevelIndex = -1;
-            LoadScene(harborScene);
-        }
+        public void GoHarbor() => LoadScene(harborScene);
 
         public void GoLevel(int levelIndex)
         {
             if (levelIndex < 0 || levelIndex >= levelScenes.Length) return;
-            CurrentLevelIndex = levelIndex;
             LoadScene(levelScenes[levelIndex]);
         }
 
