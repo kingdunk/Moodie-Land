@@ -1,3 +1,6 @@
+# Visit our github at 
+# https://github.com/kingdunk/Moodie-Land
+
 # Visit our game at 
 # https://play.unity.com/en/games/3f4c27bd-3bae-42d5-b0f2-2435d700cede/moodie-land-web-game
 
@@ -19,7 +22,7 @@ Moodie Land is a choice-driven 2D serious game designed for autism children abou
 
 ## Target Audience and Impact Goals
 
-The intended players are autistic children aged 7–10 with Level 1 support needs as defined by the DSM-5. This type of target children possess a certain level of basic language comprehension and cognitive abilities. They can understand simple daily instructions, recognize basic pictures, and express their choices through clicking, pointing at pictures or language.
+The intended players are autistic children aged 7–12 with Level 1 support needs as defined by the DSM-5. This type of target children possess a certain level of basic language comprehension and cognitive abilities. They can understand simple daily instructions, recognize basic pictures, and express their choices through clicking, pointing at pictures or language.
 
 The game uses short dialogue, illustrated choice cards, and a recurring prompt–choice–feedback structure. Each encounter presents a concrete event, such as losing a basket or waiting for a turn, so players can reason from what happened. Children advance dialogue at their own pace, can open hints, and face no countdown on their choices. Dialogue speed, music volume, and sound-effect volume are adjustable.
 
@@ -55,8 +58,8 @@ MainMenu → StoryIntro → MoodieHarbor (hub map)
 
 | Control | What it does |
 | --- | --- |
-| **Begin the journey** | Starts a new playthrough from StoryIntro and clears badges, saved messages, and the flag that tracks whether the harbour introduction has played. A notice appears below the button when a save exists. |
-| **Continue** | Returns to Moodie Harbor with existing progress. Once all three levels are complete, players can revisit the ending. |
+| **Begin the journey** | Starts a new playthrough from StoryIntro and clears badges, saved messages, and the flag that tracks whether the harbour introduction has played. A notice appears below the button once the player has completed at least one level. |
+| **Continue** | Appears once the player has completed at least one level and returns them to Moodie Harbor with their progress. Once all three levels are complete, players can revisit the ending. |
 | **Play Again** on the ending card | Clears progress and starts again from StoryIntro. |
 | **Back to Harbor** on the ending card | Keeps progress and returns to the harbour so players can replay any level or revisit the ending. |
 | **Exit** on the ending card | Closes the game or stops Play Mode in the editor. |
@@ -81,7 +84,7 @@ The harbour introduction plays on the first arrival. On later visits, players ca
 | Task | Situation | Interaction |
 | --- | --- | --- |
 | Task 1 · Would You Like to Play? | Bobo invites the player to build with blocks. | Choose **Accept**, **Watch first**, **Maybe later**, or **No thank you**. Each choice gets a different response. |
-| Task 2 · Let's Take Turns! | Both players want the blue block. | Try one of four ways to respond. **I want it now!** prompts another attempt at negotiating. After the conversation, select the block and place it in the open slot in the castle. |
+| Task 2 · Let's Take Turns! | Both players want the blue block. | Try one of four ways to respond. **I want it now!** prompts another attempt at negotiating. Place the blue block, wait for Bobo to place the apricot block, then place the purple block. On your turn, drag the block to its matching spot or click the block and then the spot. |
 | Task 3 · Can I Help You? | The castle falls over. | Offer help, give Bobo time to try on his own, suggest a break, or offer to wait nearby. All four branches lead to task completion. |
 
 <img width="1576" height="888" alt="image" src="https://github.com/user-attachments/assets/5e6d56ae-d8bd-4c82-9e02-87baec7c58d4" />
@@ -98,7 +101,7 @@ Once the message is ready, players can select **Show my message to Nunu**, **Kee
 
 ---
 
-## Project Structure
+## Key Project Folders
 
 ```text
 Assets/
@@ -110,8 +113,13 @@ Assets/
 │   ├── Badges/                 # Rainbow, Star, and Moon badges
 │   ├── Props/                  # Trees, baskets, blocks, portals, and clue cards
 │   └── UI/                     # Nine-sliced panels, buttons, cards, and glows
-├── Prefabs/UI/CardView.prefab   # Reusable choice-card prefab
+├── Prefabs/UI/
+│   ├── CardView.prefab          # Reusable choice card
+│   ├── CardView_CloudyCove.prefab # Choice card for My Feelings Board
+│   └── TaskTwoCastlePuzzle.prefab # Turn-taking puzzle in Blocky Village
+├── Resources/Audio/            # Background music, light rain, and thunder
 ├── Scenes/                     # Seven game scenes
+├── Settings/                   # URP 2D, input actions, and Windows and Web build profiles
 └── Scripts/
     ├── Core/                   # GameManager, ProgressManager, AudioManager, DataLogger, UIFx, SceneFader
     ├── UI/                     # Dialogue, cards, hints, pause, settings, badges, toasts, and messages
@@ -125,7 +133,7 @@ Assets/
 ```text
 Main Camera
 GameRoot              # GameManager, ProgressManager, AudioManager, DataLogger
-Canvas                # CanvasScaler reference resolution of 1920×1080
+Canvas                # CanvasScaler (1920×1080) and Level01Controller (level flow and dialogue)
 ├── Background
 ├── Stage
 │   ├── Characters    (Char_pip, Char_mimi)
@@ -135,8 +143,7 @@ Canvas                # CanvasScaler reference resolution of 1920×1080
 ├── ChoicePanel       (Title, Grid, Confirm/Skip/Extra Button, with cards instantiated at runtime)
 ├── HintGroup         (HintButton, HintBubble)
 ├── Toast / TaskBanner
-├── BadgeOverlay / PauseOverlay / SettingsOverlay
-└── Level01Controller  # Level flow and dialogue
+└── BadgeOverlay / PauseOverlay / SettingsOverlay
 ```
 
 ---
@@ -159,7 +166,7 @@ Canvas                # CanvasScaler reference resolution of 1920×1080
 - Buttons are designed to be at least 76 pixels tall, with body text typically sized at 26–32 pixels at the 1920 × 1080 reference resolution.
 - Gameplay avoids countdowns, flashing prompts, and required rapid input.
 - Players can reopen task hints as often as needed.
-- Players can skip emotion, reason, or need prompts in Cloudy Cove and finish the level without discussing their own feelings.
+- Players can skip emotion, intensity, reason, or need prompts in Cloudy Cove and finish the level without discussing their own feelings.
 - Players can adjust dialogue speed and independently mute music or sound effects.
 - The pause menu lets players resume, restart the current scene, return to the map, or go back to the main menu.
 
